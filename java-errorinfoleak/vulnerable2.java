@@ -21,6 +21,6 @@ public class vulnerable2 {
     }
 
     private String fetchData(String id) throws Exception {
-        return "data";
+        throw new IllegalStateException("Database password=" + System.getenv("DATABASE_PASSWORD"));
     }
 }

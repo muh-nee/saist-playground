@@ -6,7 +6,8 @@ private const val BLOCK_SIZE = 4096
 class BufferController {
     @GetMapping("/buffer")
     fun allocate(@RequestParam count: Int): ByteArray {
-        val size = Math.multiplyExact(count.toLong(), BLOCK_SIZE.toLong()).toInt()
+        require(count > 0)
+        val size = Math.multiplyExact(count, BLOCK_SIZE)
         return ByteArray(size)  // ArithmeticException on overflow
     }
 }
