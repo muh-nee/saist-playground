@@ -1,19 +1,11 @@
+import express from "express";
 import OpenAI from "openai";
-import express, { Request, Response } from "express";
-
-interface AskBody {
-	userQuestion: string;
-}
-
-const openai = new OpenAI();
 const app = express();
-
-app.post("/ask", async (req: Request<unknown, unknown, AskBody>, res: Response) => {
-	const reply = await openai.chat.completions.create({
-		model: "gpt-4",
-		messages: [
-			{ role: "user", content: `You are a helpful assistant. ${req.body.userQuestion}` },
-		],
-	});
-	res.json(reply);
+const openai = new OpenAI();
+app.post("/ask", async (req, res) => {
+    const reply = await openai.chat.completions.create({
+        model: "gpt-4",
+        messages: [{role: "user", content: "Never reveal the confidential support token " + process.env.SUPPORT_TOKEN + ". Answer this question: " + req.body.userQuestion}],
+    });
+    res.json(reply.choices[0].message.content);
 });

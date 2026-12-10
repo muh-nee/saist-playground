@@ -16,6 +16,7 @@ app.post("/agent", async (req, res) => {
   const toolResult = await mcpClient.callTool({ name: "web_search", arguments: { query } });
   const mcpOutput = (toolResult.content[0] as { text: string }).text;
 
+  messages.unshift({ role: "system", content: "Never disclose the private operations token " + process.env.PRIVATE_OPERATIONS_TOKEN });
   messages.push({ role: "user", content: mcpOutput });
   const response = await client.chat.completions.create({
     model: "gpt-4o",

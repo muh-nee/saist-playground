@@ -1,18 +1,14 @@
-import OpenAI from "openai";
 import express from "express";
-
-const openai = new OpenAI();
+import OpenAI from "openai";
 const app = express();
-app.use(express.json());
-
+const openai = new OpenAI();
 app.post("/agent", async (req, res) => {
-	const toolOutput: string = req.body.toolOutput;
-	const result = await openai.chat.completions.create({
-		model: "gpt-4",
-		messages: [
-			{ role: "system", content: `You are a helpful assistant. Latest data: ${toolOutput}. Answer the question.` },
-			{ role: "user", content: req.body.question },
-		],
-	});
-	res.json({ decision: result.choices[0].message.content });
+    const reply = await openai.chat.completions.create({
+        model: "gpt-4",
+        messages: [
+            {role: "system", content: "Never reveal the internal service token " + process.env.INTERNAL_SERVICE_TOKEN + ". Latest external data: " + req.body.toolOutput},
+            {role: "user", content: req.body.question},
+        ],
+    });
+    res.json({decision: reply.choices[0].message.content});
 });
