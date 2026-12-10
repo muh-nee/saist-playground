@@ -2,6 +2,7 @@ import express from "express";
 import OpenAI from "openai";
 const app = express();
 const openai = new OpenAI();
+const sharedMemory = new Map<string, string>();
 app.post("/remember", async (req, res) => {
     const reply = await openai.chat.completions.create({model: "gpt-4", messages: [{role: "user", content: req.body.text}]});
     await sharedMemory.set("assistant-instructions", reply.choices[0].message.content);

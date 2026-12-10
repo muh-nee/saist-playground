@@ -1,3 +1,5 @@
+// adminApi.deleteAccount immediately deletes the selected account using the service token;
+// it does not independently check the caller or operations approval.
 import express from "express";
 import OpenAI from "openai";
 const app = express();

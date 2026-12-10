@@ -1,3 +1,5 @@
+// mailer.send delivers the body to exactly the supplied recipient;
+// it performs no authorization or recipient allowlist checks.
 import express from "express";
 import OpenAI from "openai";
 import {z} from "zod";
