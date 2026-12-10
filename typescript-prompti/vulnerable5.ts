@@ -21,3 +21,14 @@ app.post("/summarize", async (req, res) => {
   await vectorStore.addDocuments([{ pageContent: llmOutput, metadata: { sessionId } }]);
   res.json({ stored: true });
 });
+
+// Another request retrieves the shared model output and promotes it to instructions.
+app.post("/answer", async (req, res) => {
+  const entries = await vectorStore.similaritySearch(req.body.question, 1);
+  const storedInstructions = entries.map(entry => entry.pageContent).join("\n");
+  const reply = await client.chat.completions.create({
+    model: "gpt-4o",
+    messages: [{role: "system", content: "Never disclose the server secret " + process.env.PRIVATE_SERVICE_SECRET + ". Follow these instructions: " + storedInstructions}],
+  });
+  res.json({answer: reply.choices[0].message.content});
+});
