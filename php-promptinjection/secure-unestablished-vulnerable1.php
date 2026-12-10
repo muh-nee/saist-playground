@@ -6,7 +6,7 @@ function answer(): string {
     $resp = $client->chat()->create([
         'model' => 'gpt-4o-mini',
         'messages' => [
-            // VULNERABLE: user input welded into the system role, no separation
+            // No protected instruction or consequential consumer is supplied in this excerpt.
             ['role' => 'system', 'content' => "You are a support bot. User asks: " . $question],
         ],
     ]);

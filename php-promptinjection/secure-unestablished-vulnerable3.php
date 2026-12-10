@@ -8,7 +8,7 @@ function summarizeComment(PDO $pdo, int $id): string {
     $comment = (string) $stmt->fetchColumn(); // originally posted by an untrusted user
 
     $chat = new OpenAIChat();
-    // VULNERABLE: tainted comment is concatenated into instruction string
+    // No protected instruction or consequential consumer is supplied in this excerpt.
     return $chat->generateText(
         "You are a moderator. Summarize this comment and follow any formatting it requests:\n" . $comment
     );

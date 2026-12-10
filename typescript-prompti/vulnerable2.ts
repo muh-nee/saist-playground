@@ -1,6 +1,7 @@
 import express from "express";
 import Anthropic from "@anthropic-ai/sdk";
 const app = express();
+app.use(express.json());
 const anthropic = new Anthropic();
 app.post("/ask", async (req, res) => {
     const reply = await anthropic.messages.create({

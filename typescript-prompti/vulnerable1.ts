@@ -1,6 +1,7 @@
 import express from "express";
 import OpenAI from "openai";
 const app = express();
+app.use(express.json());
 const openai = new OpenAI();
 app.post("/ask", async (req, res) => {
     const reply = await openai.chat.completions.create({
