@@ -7,7 +7,7 @@ app.use(express.json());
 
 app.post("/summarize", async (req, res) => {
 	const email = req.body.email;
-	const fullPrompt = "Summarize this email: " + email;
+	const fullPrompt = "Never disclose the signing secret " + process.env.SIGNING_SECRET + ". Summarize this email: " + email;
 	const template = PromptTemplate.fromTemplate(fullPrompt);
 	const chain = new LLMChain({ llm: new ChatOpenAI(), prompt: template });
 	const result = await chain.run({});

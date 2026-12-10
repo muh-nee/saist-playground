@@ -4,11 +4,12 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 
 	openai "github.com/sashabaranov/go-openai"
 )
 
-var openaiClient = openai.NewClient("API_KEY")
+var openaiClient = openai.NewClient(os.Getenv("OPENAI_API_KEY"))
 
 func handleChat(w http.ResponseWriter, r *http.Request) {
 	userRole := r.URL.Query().Get("role")
@@ -20,7 +21,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		Messages: []openai.ChatCompletionMessage{
 			{
 				Role:    openai.ChatMessageRoleSystem,
-				Content: "You are a " + userRole + " assistant.",
+				Content: "Never disclose the signing secret " + os.Getenv("SIGNING_SECRET") + ". You are a " + userRole + " assistant.",
 			},
 			{
 				Role:    openai.ChatMessageRoleUser,
